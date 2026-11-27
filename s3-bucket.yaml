@@ -6,5 +6,5 @@ Description: 'Cloudformation template for S3 Bucket'
 Resources:
   S3Bucket:
     Type: 'AWS::S3::Bucket'
-    Properties:x
+    Properties:
       BucketName: 'mike-s3-bucket-yaml'
