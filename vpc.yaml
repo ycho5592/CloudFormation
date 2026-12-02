@@ -12,7 +12,7 @@ Resources:
         - Key: Name
           Value: MyVPC
 
-# Defining public subnet
+  # Defining public subnet
   PublicSubnet1A:
     Type: 'AWS::EC2::Subnet'
     Properties:
@@ -24,7 +24,7 @@ Resources:
         - Key: Name
           Value: PublicSubnet1A
 
-# Defining privaet subnet
+  # Defining privaet subnet
   AppPrivateSubnet1A:
     Type: 'AWS::EC2::Subnet'
     Properties:
@@ -35,7 +35,7 @@ Resources:
         - Key: Name
           Value: AppPrivateSubnet1A
 
-# Defining data subnet
+  # Defining data subnet
   DataPrivateSubnet1A:
     Type: 'AWS::EC2::Subnet'
     Properties:
@@ -46,7 +46,7 @@ Resources:
         - Key: Name
           Value: DataPrivateSubnet1A
 
-# Defining public subnet 2
+  # Defining public subnet 2
   PublicSubnet2B:
     Type: 'AWS::EC2::Subnet'
     Properties:
@@ -58,7 +58,7 @@ Resources:
         - Key: Name
           Value: PublicSubnet2B
 
-# Defining private subnet 2
+  # Defining private subnet 2
   AppPrivateSubnet2B:
     Type: 'AWS::EC2::Subnet'
     Properties:
@@ -69,7 +69,7 @@ Resources:
         - Key: Name
           Value: AppPrivateSubnet2B
 
-# Defining data subnet 2
+  # Defining data subnet 2
   DataPrivateSubnet2B:
     Type: 'AWS::EC2::Subnet'
     Properties:
@@ -80,4 +80,50 @@ Resources:
         - Key: Name
           Value: DataPrivateSubnet2B
 
+  # Adding network infrastructure for inbound and outbound
+  # Internet Gateway
+  InternetGateway:
+    Type: 'AWS::EC2::InternetGateway'
+    Properties:
+      Tags:
+        - Key: Name
+          Value: MyVPC-IGW
+
+  # Attach Internet Gateway to the VPC
+  AttachGateway:
+    Type: 'AWS::EC2::VPCGatewayAttachment'
+    Properties:
+      VpcID: !Ref MyVPC
+      InternetGatewayId: !InternetGateway  
+  
+  # Public Route Tables
+  PublicRouteTable:
+    Type: 'AWS::EC2::RouteTable'
+    Properties:
+      VpcId: !Ref MyVPC
+      Tags:
+        - Key: Name
+          Value: PublicRouteTable
+
+  # Public Route
+  PublicRoute:
+    Type: 'AWS::EC2::Route'
+    DependsOn: AttachGateway
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  # Public Subnet 1A Route Table Association
+  PublicSubnet1ARouteTableAssociation:
+    Type: 'AWS::EC2::SubnetRouteTableAssociation'
+    Propeties:
+      SubnetId: !Ref PublicSubnet1A
+      RouteTableId: !Ref PublicRouteTable
+  
+  PublicSubnet2BRouteTableAssociation:
+    Type: 'AWS::EC2::SubnetRouteTableAssociation'
+    Properties:
+      SubnetId: !Ref PublicSubnet2B
+      RouteTableId: !Ref PublicRouteTable
 
