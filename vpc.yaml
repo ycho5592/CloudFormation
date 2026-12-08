@@ -93,8 +93,8 @@ Resources:
   AttachGateway:
     Type: 'AWS::EC2::VPCGatewayAttachment'
     Properties:
-      VpcID: !Ref MyVPC
-      InternetGatewayId: !InternetGateway  
+      VpcId: !Ref MyVPC
+      InternetGatewayId: !Ref InternetGateway  
   
   # Public Route Tables
   PublicRouteTable:
@@ -117,7 +117,7 @@ Resources:
   # Public Subnet 1A Route Table Association
   PublicSubnet1ARouteTableAssociation:
     Type: 'AWS::EC2::SubnetRouteTableAssociation'
-    Propeties:
+    Properties:
       SubnetId: !Ref PublicSubnet1A
       RouteTableId: !Ref PublicRouteTable
   
